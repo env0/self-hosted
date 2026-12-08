@@ -1,3 +1,14 @@
+## v5.7.0
+
+- Feature: Report specific runner termination reasons instead of generic heartbeat timeout (#23254)
+- Feature: The agent can now forward deployment logs to an Azure Storage Account container, authenticating with an env0 OIDC token (#24149)
+- Feature: Show the drift-fix agent's summary, and its reason for each drift it declined, in the deployment log, also when no fix pull request opens, and have the summary name a repository instruction the agent did not follow because the cloud lacks the value it asks for (#24245)
+- Fix: Fixed drift runs reporting a changed state when only the OpenTofu or Terraform version changed since the last deployment (#24089)
+- Fix: Updated how the agent runs internal setup commands during deployments (#24160)
+- Fix: With strictSecurityContext enabled, deployment code can no longer read the agent's environment (#24210)
+- Fix: The drift fix agent now runs git with only PATH and HOME from the agent's environment (#24211)
+- Fix: Fixed agent log delivery throttling by sending log batches one at a time per stream (#24339)
+&nbsp;
 ## v5.6.3
 
 - Fix: Agent-trigger now labels each deployment job and pod with its task when the job starts the task, instead of the pod labelling itself; the agent-trigger Role now needs patch on batch/jobs and on pods (#23457)
