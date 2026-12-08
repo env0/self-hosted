@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   env0-agent:
   - apiVersion: v2
+    appVersion: v5.7.0
+    created: "2026-12-08T09:45:51.178116102Z"
+    description: A Helm chart for deploying env0 agent onto Kubernetes
+    digest: f12d0a65271f3d2ce3e7e267d6086144a9915711f8a3be21b12b443c50e245a0
+    name: env0-agent
+    type: application
+    urls:
+    - https://env0.github.io/self-hosted/charts/env0-agent-v5.7.0.tgz
+    version: v5.7.0
+  - apiVersion: v2
     appVersion: v5.6.3
     created: "2026-11-27T12:13:42.263620058Z"
     description: A Helm chart for deploying env0 agent onto Kubernetes
@@ -2717,4 +2727,4 @@ entries:
     urls:
     - https://env0.github.io/self-hosted/charts/env0-agent-1.0.1.tgz
     version: 1.0.1
-generated: "2026-11-27T12:13:42.263079068Z"
+generated: "2026-12-08T09:45:51.177301401Z"
