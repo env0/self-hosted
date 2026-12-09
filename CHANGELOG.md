@@ -1,3 +1,8 @@
+## v5.7.1
+
+- Fix: Fixed a glob vulnerability (CVE-2026-118773) in the npm that the agent image ships (#24410)
+- Feature: Allow setting the grace period of deployment pods in the agent Helm chart (#24449)
+&nbsp;
 ## v5.7.0
 
 - Feature: Report specific runner termination reasons instead of generic heartbeat timeout (#23254)
