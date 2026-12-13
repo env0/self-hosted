@@ -1,3 +1,14 @@
+## v5.7.2
+
+- Fix: Root setup commands in deployments can run with a minimal environment (system PATH, HOME, proxy and CA certificate variables), turned on per organization by env0 (#24278)
+- Fix: Show the full decline reason of the drift-fix agent in the deployment log and pull request (#24471)
+- Fix: A permanent AWS STS refusal of the web identity token now fails on the first attempt with a message that points to the role trust policy and identity provider (#24500)
+- Fix: Terragrunt 0.81.5 and newer read env0 module registry credentials from the CLI config file (#24517)
+- Fix: Stop a drift fix without a Code Write connection before it calls the model, with a warning that says to add one (#24532)
+- Fix: Added an optional deploymentEgressPolicy helm value that limits where deployment pods can connect to (#24543)
+- Feature: Export the env0 OIDC token as TERRAFORM_VAULT_AUTH_JWT so the Terraform Vault provider can log in with it (#24474)
+- Feature: Run approval policies on OPA 1.23.0 by default and pick Rego v1 or v0 for each policy by parsing it first (#24477)
+&nbsp;
 ## v5.7.1
 
 - Fix: Fixed a glob vulnerability (CVE-2026-118773) in the npm that the agent image ships (#24410)
