@@ -1,3 +1,35 @@
+## v5.7.3
+
+### Breaking changes and required actions
+- The agent images now run on Alpine 3.25, which fixes high-severity CVEs. If a custom flow or a custom image installs Alpine packages at pinned versions, update the pins to Alpine 3.25 versions. (#24766)
+- Alpine 3.25 no longer installs python3-ndbm with python3. If your scripts import dbm.ndbm, install python3-ndbm in your custom flow or custom image. (#24766)
+- Alpine 3.25 points apk at cdn.alpinelinux.org instead of dl-cdn.alpinelinux.org. Both names serve the same content from the same servers. If your egress allowlist names hosts, add cdn.alpinelinux.org. (#24766)
+
+### New
+- The agent loads platform-owned settings, such as the polling interval and log level, from the platform at startup and every 5 minutes, and the trigger and proxy do not start if the first call fails. (#24737, #24735)
+- The agent can receive a wake signal over a WebSocket to the platform's AppSync Events endpoint, so it picks up new work at once. It connects only when the platform offers the connection. If egress blocks it, the agent keeps polling as before. Set agentWake.enabled to false to turn it off. (#24450)
+- The drift-fix agent can edit YAML and JSON files that Terraform reads with yamldecode or jsondecode. (#24792)
+- Approval policy results, and approve and reject actions, are recorded in the audit log once the agent is upgraded. (#24771)
+
+### Fixes
+- Runs that fail before the IaC binary is installed no longer end with a misleading terraform not found error, and a failed CloudFormation read no longer clears the environment's resources. (#24603)
+- The drift-fix agent skips drifts where only cloud-set or hidden values changed, and sees the changed parts of long attribute values. (#24751, #24752)
+- The agent sends resources to the Control Center after deployments where OpenTofu sets the provider on each instance, a custom flow deletes .terragrunt-cache, or Terragrunt prints text around the state. (#24763)
+- Moving an environment from local state to the remote backend keeps its state, and variables deleted since the previous run no longer load into later runs. (#24915, #24932)
+- A deployment whose pod stops before it reports started is picked up again instead of failing after 1 hour with Task Trigger Timeout. (#24955)
+- Deployments with an AWS OIDC credential no longer fail when an AWS role external ID variable is also set, for example from a parent project. (#25022)
+- Commit statuses are posted for GitLab projects that the name search does not find, by looking the project up by its path. (#24784)
+
+### Improvements
+- Agents poll for tasks every 5 seconds by default, on an interval that the platform sends, instead of every second. The platform now sets the polling interval and the per-organization job limit, so agentThrottling.maxConcurrentJobsPerOrganization, agentThrottling.tasksPollingInterval and agentProxy.maxConcurrentRequests no longer have an effect. Existing values files still pass helm upgrade. (#23424, #24737)
+- Terraform, OpenTofu and CloudFormation commands on self-hosted agents always run with AWS_REGION and AWS_DEFAULT_REGION set to us-east-1, also during a platform failover. An AWS_REGION you set on the agent pod now applies to the agent's own AWS calls. (#24964, #24973)
+- Commands the agent runs, including custom flow steps, get an open files limit of 1048576 when the pod allows more. (#24966)
+- IaC scans run faster with several policies, plans with no checked resources and large template folders. (#24869)
+- The default Checkov version for IaC scans is now 3.4.15 (was 3.4.14). (#24879)
+- Deployment logs and error messages say runner instead of agent, for example Running on runner instead of Running on agent. (#24635)
+- The deployment log shows the AWS request ID when an assume role with web identity attempt fails. (#24710)
+- Performance and stability improvements (#24625, #24658, #24623, #24620, #24699, #24739, #24862, #24902, #24962, #24981, #24803, #24967)
+&nbsp;
 ## v5.7.2
 
 - Fix: Root setup commands in deployments can run with a minimal environment (system PATH, HOME, proxy and CA certificate variables), turned on per organization by env0 (#24278)
