@@ -1,3 +1,18 @@
+## v5.7.4
+
+### New
+- Set CONSOLE_LOGS_MAX_RECORD_BYTES on the self-hosted agent to a whole number of 8192 or more to split larger console log records into numbered parts with a shared id and a sha256 checksum, for log collectors such as Azure Log Analytics that cut long lines. (#25092)
+
+### Fixes
+- Drift detection runs that find no drift no longer try to close the fix pull request on GitHub when its fix branch does not exist, and a failed close now adds a warning to the deployment log. (#25005)
+- Helm now keeps the self-hosted agent's state volume claim (helm.sh/resource-policy: keep) when you uninstall the chart or upgrade to values that no longer use it. Upgrade the chart to this version first, and change storage settings in a later upgrade: doing both in one upgrade still deletes the claim. Delete the claim with kubectl once you no longer need its contents. (#25055)
+- Resources deployed with the google-beta provider are sent to the Control Center as GCP resources instead of showing as unmanaged. (#25064)
+
+### Improvements
+- Performance and stability improvements (#24850, #24331, #25095)
+
+Bundled Python: 3.14.11
+&nbsp;
 ## v5.7.3
 
 ### Breaking changes and required actions
